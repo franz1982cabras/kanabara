@@ -27,6 +27,7 @@ img{display:block;max-width:100%}
 .btn{display:inline-block;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:999px;text-align:center}
 .btn-pink{background:var(--pink);color:var(--bg);box-shadow:0 0 24px var(--glow)}.btn-pink:hover{color:var(--bg);filter:brightness(1.1)}
 .btn-line{border:1.5px solid var(--ink)}
+.mail{margin:4px 0 0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}.mail a{color:var(--ink);font-weight:600}
 header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
 header .logo{display:block;line-height:0}.logo-img{display:block;height:auto;mix-blend-mode:screen}
 nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px;font-weight:500}
@@ -200,6 +201,8 @@ footer small{font-size:14px;color:var(--muted)}
 <div class="side">
 <img src="kanabara-merci-esterno.jpg" alt="Kanabara playing an outdoor show under magenta lights" loading="lazy">
 <a href="https://www.instagram.com/kanabara.music/" class="btn btn-pink" target="_blank" rel="noopener" data-i18n="bookDm">Message us on Instagram</a>
+<a href="mailto:kanabara.music@gmail.com" class="btn btn-line" data-i18n="bookMail">Email us</a>
+<p class="mail"><span data-i18n="orWrite">or write to</span> <a href="mailto:kanabara.music@gmail.com">kanabara.music@gmail.com</a></p>
 </div>
 </div>
 </section>
@@ -207,7 +210,7 @@ footer small{font-size:14px;color:var(--muted)}
 
 <footer>
 <img class="logo-img" src="kanabara-logo.jpg" alt="Kanabara" width="1020" height="330" loading="lazy" style="width:200px">
-<small><span data-i18n="footer">Pop rock live band · Lausanne · Vaud</span> · <span data-i18n="credit">D!Club photos</span> @maoui.shots</small>
+<small><span data-i18n="footer">Pop rock live band · Lausanne · Vaud</span> · <a href="mailto:kanabara.music@gmail.com">kanabara.music@gmail.com</a></small>
 <a href="https://www.instagram.com/kanabara.music/" target="_blank" rel="noopener" style="font-weight:600">@kanabara.music</a>
 </footer>
 </div>
@@ -231,7 +234,7 @@ dKeys:'Piano and keys: the colours behind every song.',
 dDrums:'The engine of the band, from the first beat to the last.',
 bookKicker:'Bars · clubs · events', bookTitle:'Want live music in your venue?',
 bookText:'Tell us the date, the place and the kind of night you have in mind. We’ll get back to you with a proposal.',
-bookDm:'Message us on Instagram', footer:'Pop rock live band · Lausanne · Vaud', credit:'D!Club photos'
+bookDm:'Message us on Instagram', footer:'Pop rock live band · Lausanne · Vaud', bookMail:'Email us', orWrite:'or write to'
 },
 fr: {
 navShows:'Concerts', navGallery:'Galerie', galleryTitle:'Galerie live', gallerySub:'Le D!Club à Lausanne et des concerts en plein air dans le canton de Vaud.', close:'Fermer', navBand:'Le groupe', navBooking:'Réservations',
@@ -250,7 +253,7 @@ dKeys:'Piano et claviers : les couleurs derrière chaque chanson.',
 dDrums:'Le moteur du groupe, du premier au dernier temps.',
 bookKicker:'Bars · clubs · événements', bookTitle:'De la musique live dans votre établissement ?',
 bookText:'Dites-nous la date, le lieu et l’ambiance souhaitée. On vous répond avec une proposition.',
-bookDm:'Écrivez-nous sur Instagram', footer:'Groupe pop rock live · Lausanne · Vaud', credit:'Photos D!Club'
+bookDm:'Écrivez-nous sur Instagram', footer:'Groupe pop rock live · Lausanne · Vaud', bookMail:'Écrivez-nous par e-mail', orWrite:'ou écrivez à'
 }
 };
 function setLang(lang){
