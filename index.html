@@ -49,10 +49,22 @@ h2.display{font-size:72px}
 .stages{margin-top:20px;font-size:15px;color:var(--muted)}.stages b{color:var(--ink);font-weight:600}
 .band-head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
 .band-head p{margin:0;max-width:540px;font-size:17px;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-figure{margin:0;display:flex;flex-direction:column;gap:10px}
-figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
-figcaption{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{perspective:1200px;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;width:100%}
+.card:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:18px}
+.card-in{position:relative;display:block;aspect-ratio:3/4;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face img{width:100%;height:100%;object-fit:cover}
+.front .tag{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:56px 18px 16px;background:linear-gradient(transparent,rgba(8,7,11,.85))}
+.front .role{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;line-height:1}
+.front .hint{font-size:12px;font-weight:600;color:var(--soft);display:flex;align-items:center;gap:6px}
+.back{transform:rotateY(180deg);background:radial-gradient(circle at 80% 15%,#4A1A5E,#14111A 65%);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px}
+.back .name{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:.9;color:var(--pink);text-shadow:0 0 8px var(--pink),0 0 24px var(--glow)}
+.back .role{font-family:Yellowtail,cursive;font-size:30px;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.back .desc{font-size:16px;line-height:1.55;color:var(--soft)}
+.back .ig{font-size:14px;font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.card-in{transition:none}}
 .book{border-radius:24px;padding:56px 48px;background:radial-gradient(circle at 85% 20%,#4A1A5E,#14111A 60%);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:center}
 .book .text{flex:1 1 420px;display:flex;flex-direction:column;gap:16px}
 .book .side{flex:1 1 300px;display:flex;flex-direction:column;gap:12px}
@@ -114,11 +126,30 @@ footer small{font-size:14px;color:var(--muted)}
 <p data-i18n="bandText">Three voices, a sax and a full rhythm section: we play the pop rock songs everyone knows by heart, live, with the energy of a real band.</p>
 </div>
 <div class="grid">
-<figure><img src="kanabara-voce.jpg" alt="Kanabara singer at the microphone" loading="lazy"><figcaption data-i18n="roleVoice">Vocals</figcaption></figure>
-<figure><img src="kanabara-chitarra.jpg" alt="Kanabara guitarist jumping on stage" loading="lazy"><figcaption data-i18n="roleGuitar">Guitar</figcaption></figure>
-<figure><img src="kanabara-basso.jpg" alt="Kanabara bass player singing on stage" loading="lazy"><figcaption data-i18n="roleBass">Bass</figcaption></figure>
-<figure><img src="kanabara-piano.jpg" alt="Kanabara keyboard player" loading="lazy"><figcaption data-i18n="roleKeys">Keys</figcaption></figure>
-<figure><img src="kanabara-batteria.jpg" alt="Kanabara drummer behind the kit" loading="lazy"><figcaption data-i18n="roleDrums">Drums</figcaption></figure>
+<button type="button" class="card" aria-pressed="false"><span class="card-in">
+<span class="face front"><img src="kanabara-voce.jpg" alt="Viviane, singer of Kanabara, at the microphone" loading="lazy"><span class="tag"><span class="role" data-i18n="roleVoice"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face back"><span class="name">Viviane</span><span class="role" data-i18n="roleVoice"></span><span class="desc" data-i18n="dVoice"></span><span class="ig">@viviclara22</span></span>
+</span></button>
+<button type="button" class="card" aria-pressed="false"><span class="card-in">
+<span class="face front"><img src="kanabara-chitarra.jpg" alt="Fra, Kanabara guitarist, jumping on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleGuitar"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face back"><span class="name">Fra</span><span class="role" data-i18n="roleGuitar"></span><span class="desc" data-i18n="dGuitar"></span><span class="ig">@franz_wind</span></span>
+</span></button>
+<button type="button" class="card" aria-pressed="false"><span class="card-in">
+<span class="face front"><img src="kanabara-basso.jpg" alt="Luca, Kanabara bass player, singing on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleBass"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face back"><span class="name">Luca</span><span class="role" data-i18n="roleBass"></span><span class="desc" data-i18n="dBass"></span><span class="ig">@luca.tass</span></span>
+</span></button>
+<button type="button" class="card" aria-pressed="false"><span class="card-in">
+<span class="face front"><img src="kanabara-sax.jpg" alt="Matt, Kanabara saxophonist, playing on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleSax"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face back"><span class="name">Matt</span><span class="role" data-i18n="roleSax"></span><span class="desc" data-i18n="dSax"></span><span class="ig">@saxman1412</span></span>
+</span></button>
+<button type="button" class="card" aria-pressed="false"><span class="card-in">
+<span class="face front"><img src="kanabara-piano.jpg" alt="Jean-Marc, Kanabara keyboard player" loading="lazy"><span class="tag"><span class="role" data-i18n="roleKeys"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face back"><span class="name">Jean-Marc</span><span class="role" data-i18n="roleKeys"></span><span class="desc" data-i18n="dKeys"></span><span class="ig">@jmcourvoisier</span></span>
+</span></button>
+<button type="button" class="card" aria-pressed="false"><span class="card-in">
+<span class="face front"><img src="kanabara-batteria.jpg" alt="Salvo, Kanabara drummer, behind the kit" loading="lazy"><span class="tag"><span class="role" data-i18n="roleDrums"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face back"><span class="name">Salvo</span><span class="role" data-i18n="roleDrums"></span><span class="desc" data-i18n="dDrums"></span><span class="ig">@salvatore_la_cagnina</span></span>
+</span></button>
 </div>
 </section>
 
@@ -154,7 +185,13 @@ showsTitle:'Next shows', showsSub:'Live in Lausanne and around Vaud.',
 showsText:'New dates are announced on Instagram first. Follow us so you don’t miss the next night out.',
 follow:'Follow @kanabara.music', played:'Recently on stage at',
 bandTitle:'The band', bandText:'Three voices, a sax and a full rhythm section: we play the pop rock songs everyone knows by heart, live, with the energy of a real band.',
-roleVoice:'Vocals', roleGuitar:'Guitar', roleBass:'Bass', roleKeys:'Keys', roleDrums:'Drums',
+roleVoice:'Vocals', roleGuitar:'Guitar', roleBass:'Bass', roleSax:'Sax', roleKeys:'Keys', roleDrums:'Drums', flip:'Flip',
+dVoice:'The voice up front: she leads the songs and gets the whole room singing along.',
+dGuitar:'Riffs, solos and the occasional jump off the riser.',
+dBass:'Holds down the groove and adds his voice to the harmonies.',
+dSax:'The sax that turns every cover into a party.',
+dKeys:'Piano and keys: the colours behind every song.',
+dDrums:'The engine of the band, from the first beat to the last.',
 bookKicker:'Bars · clubs · events', bookTitle:'Want live music in your venue?',
 bookText:'Tell us the date, the place and the kind of night you have in mind. We’ll get back to you with a proposal.',
 bookDm:'Message us on Instagram', footer:'Pop rock live band · Lausanne · Vaud', credit:'D!Club photos'
@@ -167,7 +204,13 @@ showsTitle:'Prochains concerts', showsSub:'En live à Lausanne et dans le canton
 showsText:'Les nouvelles dates sont annoncées d’abord sur Instagram. Suivez-nous pour ne pas rater la prochaine soirée.',
 follow:'Suivre @kanabara.music', played:'Récemment sur scène au',
 bandTitle:'Le groupe', bandText:'Trois voix, un sax et toute une section rythmique : on joue en live les tubes pop rock que tout le monde connaît par cœur, avec l’énergie d’un vrai groupe.',
-roleVoice:'Voix', roleGuitar:'Guitare', roleBass:'Basse', roleKeys:'Piano', roleDrums:'Batterie',
+roleVoice:'Voix', roleGuitar:'Guitare', roleBass:'Basse', roleSax:'Sax', roleKeys:'Piano', roleDrums:'Batterie', flip:'Retourner',
+dVoice:'La voix en première ligne : elle porte les chansons et fait chanter toute la salle.',
+dGuitar:'Riffs, solos et quelques sauts sur scène.',
+dBass:'Tient le groove et ajoute sa voix aux harmonies.',
+dSax:'Le sax qui transforme chaque reprise en fête.',
+dKeys:'Piano et claviers : les couleurs derrière chaque chanson.',
+dDrums:'Le moteur du groupe, du premier au dernier temps.',
 bookKicker:'Bars · clubs · événements', bookTitle:'De la musique live dans votre établissement ?',
 bookText:'Dites-nous la date, le lieu et l’ambiance souhaitée. On vous répond avec une proposition.',
 bookDm:'Écrivez-nous sur Instagram', footer:'Groupe pop rock live · Lausanne · Vaud', credit:'Photos D!Club'
@@ -185,6 +228,9 @@ try { localStorage.setItem('kanabara-lang', lang); } catch (e) {}
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 let saved = null; try { saved = localStorage.getItem('kanabara-lang'); } catch (e) {}
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => {
+const on = c.classList.toggle('flipped'); c.setAttribute('aria-pressed', String(on));
+}));
 setLang(saved || ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en'));
 </script>
 </body>
