@@ -41,8 +41,6 @@ nav a{text-decoration:none}
 .script{font-family:Yellowtail,cursive;font-size:48px;line-height:1;color:#fff;display:inline-block;transform:rotate(-6deg)}
 .hero p{margin:20px 0 0;max-width:580px;font-size:19px;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:28px 0}
-.chips span{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500}
 section{padding:56px 0}
 h2.display{font-size:72px}
 .lead{color:var(--muted);font-size:16px;margin:8px 0 28px}
@@ -51,7 +49,7 @@ h2.display{font-size:72px}
 .stages{margin-top:20px;font-size:15px;color:var(--muted)}.stages b{color:var(--ink);font-weight:600}
 .band-head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
 .band-head p{margin:0;max-width:540px;font-size:17px;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 figure{margin:0;display:flex;flex-direction:column;gap:10px}
 figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
 figcaption{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px}
@@ -99,7 +97,6 @@ footer small{font-size:14px;color:var(--muted)}
 </div>
 </div>
 
-<div class="chips" data-i18n-list="lineup"></div>
 
 <section id="shows">
 <h2 class="display" data-i18n="showsTitle">Next shows</h2>
@@ -119,6 +116,7 @@ footer small{font-size:14px;color:var(--muted)}
 <div class="grid">
 <figure><img src="kanabara-voce.jpg" alt="Kanabara singer at the microphone" loading="lazy"><figcaption data-i18n="roleVoice">Vocals</figcaption></figure>
 <figure><img src="kanabara-chitarra.jpg" alt="Kanabara guitarist jumping on stage" loading="lazy"><figcaption data-i18n="roleGuitar">Guitar</figcaption></figure>
+<figure><img src="kanabara-basso.jpg" alt="Kanabara bass player singing on stage" loading="lazy"><figcaption data-i18n="roleBass">Bass</figcaption></figure>
 <figure><img src="kanabara-piano.jpg" alt="Kanabara keyboard player" loading="lazy"><figcaption data-i18n="roleKeys">Keys</figcaption></figure>
 <figure><img src="kanabara-batteria.jpg" alt="Kanabara drummer behind the kit" loading="lazy"><figcaption data-i18n="roleDrums">Drums</figcaption></figure>
 </div>
@@ -152,12 +150,11 @@ en: {
 navShows:'Shows', navBand:'The band', navBooking:'Booking',
 hero:'Pop rock live band from the Lausanne area. Three voices, sax, guitar, bass, keys and drums — made for bars, clubs and events.',
 ctaBook:'Book the band', ctaBand:'Meet the band',
-lineup:['3 voices','Sax','Guitar','Bass','Keys','Drums'],
 showsTitle:'Next shows', showsSub:'Live in Lausanne and around Vaud.',
 showsText:'New dates are announced on Instagram first. Follow us so you don’t miss the next night out.',
 follow:'Follow @kanabara.music', played:'Recently on stage at',
 bandTitle:'The band', bandText:'Three voices, a sax and a full rhythm section: we play the pop rock songs everyone knows by heart, live, with the energy of a real band.',
-roleVoice:'Vocals', roleGuitar:'Guitar', roleKeys:'Keys', roleDrums:'Drums',
+roleVoice:'Vocals', roleGuitar:'Guitar', roleBass:'Bass', roleKeys:'Keys', roleDrums:'Drums',
 bookKicker:'Bars · clubs · events', bookTitle:'Want live music in your venue?',
 bookText:'Tell us the date, the place and the kind of night you have in mind. We’ll get back to you with a proposal.',
 bookDm:'Message us on Instagram', footer:'Pop rock live band · Lausanne · Vaud', credit:'D!Club photos'
@@ -166,12 +163,11 @@ fr: {
 navShows:'Concerts', navBand:'Le groupe', navBooking:'Réservations',
 hero:'Groupe pop rock live de la région lausannoise. Trois voix, sax, guitare, basse, piano et batterie — pour les bars, les clubs et vos événements.',
 ctaBook:'Réserver le groupe', ctaBand:'Découvrir le groupe',
-lineup:['3 voix','Sax','Guitare','Basse','Piano','Batterie'],
 showsTitle:'Prochains concerts', showsSub:'En live à Lausanne et dans le canton de Vaud.',
 showsText:'Les nouvelles dates sont annoncées d’abord sur Instagram. Suivez-nous pour ne pas rater la prochaine soirée.',
 follow:'Suivre @kanabara.music', played:'Récemment sur scène au',
 bandTitle:'Le groupe', bandText:'Trois voix, un sax et toute une section rythmique : on joue en live les tubes pop rock que tout le monde connaît par cœur, avec l’énergie d’un vrai groupe.',
-roleVoice:'Voix', roleGuitar:'Guitare', roleKeys:'Piano', roleDrums:'Batterie',
+roleVoice:'Voix', roleGuitar:'Guitare', roleBass:'Basse', roleKeys:'Piano', roleDrums:'Batterie',
 bookKicker:'Bars · clubs · événements', bookTitle:'De la musique live dans votre établissement ?',
 bookText:'Dites-nous la date, le lieu et l’ambiance souhaitée. On vous répond avec une proposition.',
 bookDm:'Écrivez-nous sur Instagram', footer:'Groupe pop rock live · Lausanne · Vaud', credit:'Photos D!Club'
