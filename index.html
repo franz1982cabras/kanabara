@@ -46,7 +46,7 @@ h2.display{font-size:72px}
 .lead{color:var(--muted);font-size:16px;margin:8px 0 28px}
 .shows{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid #241F2C;border-radius:20px;padding:32px}
 .shows p{margin:0;font-size:18px;color:var(--soft);max-width:620px}
-.stages{margin-top:20px;font-size:15px;color:var(--muted)}.stages b{color:var(--ink);font-weight:600}
+.stages{margin-top:36px}.stages h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:32px;letter-spacing:1px;margin:0 0 14px}.gigs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.gigs li{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid #241F2C;border-radius:16px;padding:12px}.gigs img{width:96px;height:72px;object-fit:cover;border-radius:10px;flex:none}.gigs b{display:block;font-size:17px;font-weight:600}.gigs span{font-size:14px;color:var(--muted)}.gigs .when{color:var(--cyan);font-weight:600}
 .band-head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
 .band-head p{margin:0;max-width:540px;font-size:17px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
@@ -117,7 +117,13 @@ footer small{font-size:14px;color:var(--muted)}
 <p data-i18n="showsText">New dates are announced on Instagram first. Follow us so you don’t miss the next night out.</p>
 <a href="https://www.instagram.com/kanabara.music/" class="btn btn-pink" target="_blank" rel="noopener" data-i18n="follow">Follow @kanabara.music</a>
 </div>
-<p class="stages"><span data-i18n="played">Recently on stage at</span> <b>D!Club Lausanne · Jorat-Mézières</b></p>
+<div class="stages">
+<h3 data-i18n="played">Recently on stage</h3>
+<ul class="gigs">
+<li><img src="kanabara-dclub-palco.jpg" alt="Kanabara on stage at D!Club Lausanne" loading="lazy"><div><span class="when" data-i18n="whenDclub">December 2026</span><b>D!Club</b><span>Lausanne</span></div></li>
+<li><img src="kanabara-merci-esterno.jpg" alt="Kanabara playing outdoors in Jorat-Mézières" loading="lazy"><div><span class="when" data-i18n="whenJorat">September 2026</span><b>Jorat-Mézières</b><span data-i18n="outdoor">Open-air show · Vaud</span></div></li>
+</ul>
+</div>
 </section>
 
 <section id="band">
@@ -183,7 +189,7 @@ hero:'Pop rock live band from the Lausanne area. Three voices, sax, guitar, bass
 ctaBook:'Book the band', ctaBand:'Meet the band',
 showsTitle:'Next shows', showsSub:'Live in Lausanne and around Vaud.',
 showsText:'New dates are announced on Instagram first. Follow us so you don’t miss the next night out.',
-follow:'Follow @kanabara.music', played:'Recently on stage at',
+follow:'Follow @kanabara.music', played:'Recently on stage', whenDclub:'December 2026', whenJorat:'September 2026', outdoor:'Open-air show · Vaud',
 bandTitle:'The band', bandText:'Three voices, a sax and a full rhythm section: we play the pop rock songs everyone knows by heart, live, with the energy of a real band.',
 roleVoice:'Vocals', roleGuitar:'Guitar', roleBass:'Bass', roleSax:'Sax', roleKeys:'Keys', roleDrums:'Drums', flip:'Flip',
 dVoice:'The voice up front: she leads the songs and gets the whole room singing along.',
@@ -202,7 +208,7 @@ hero:'Groupe pop rock live de la région lausannoise. Trois voix, sax, guitare, 
 ctaBook:'Réserver le groupe', ctaBand:'Découvrir le groupe',
 showsTitle:'Prochains concerts', showsSub:'En live à Lausanne et dans le canton de Vaud.',
 showsText:'Les nouvelles dates sont annoncées d’abord sur Instagram. Suivez-nous pour ne pas rater la prochaine soirée.',
-follow:'Suivre @kanabara.music', played:'Récemment sur scène au',
+follow:'Suivre @kanabara.music', played:'Récemment sur scène', whenDclub:'Décembre 2026', whenJorat:'Septembre 2026', outdoor:'Concert en plein air · Vaud',
 bandTitle:'Le groupe', bandText:'Trois voix, un sax et toute une section rythmique : on joue en live les tubes pop rock que tout le monde connaît par cœur, avec l’énergie d’un vrai groupe.',
 roleVoice:'Voix', roleGuitar:'Guitare', roleBass:'Basse', roleSax:'Sax', roleKeys:'Piano', roleDrums:'Batterie', flip:'Retourner',
 dVoice:'La voix en première ligne : elle porte les chansons et fait chanter toute la salle.',
