@@ -10,7 +10,7 @@
 <meta property="og:image" content="kanabara-dclub-palco.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#08070B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2308070B'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%23FF4FB0'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="kanabara-icon.jpg"><link rel="apple-touch-icon" href="kanabara-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ img{display:block;max-width:100%}
 .btn-pink{background:var(--pink);color:var(--bg);box-shadow:0 0 24px var(--glow)}.btn-pink:hover{color:var(--bg);filter:brightness(1.1)}
 .btn-line{border:1.5px solid var(--ink)}
 header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
-header .logo{font-size:34px;text-decoration:none}
+header .logo{display:block;line-height:0}.logo-img{display:block;height:auto;mix-blend-mode:screen}
 nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px;font-weight:500}
 nav a{text-decoration:none}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -37,7 +37,7 @@ nav a{text-decoration:none}
 .hero{position:relative;min-height:620px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .hero .copy{position:relative;padding:48px;background:linear-gradient(transparent,rgba(8,7,11,.92) 60%)}
-.hero h1{margin:0;font-size:clamp(84px,15vw,200px);line-height:.85;text-shadow:0 0 10px var(--pink),0 0 40px var(--glow),0 0 80px var(--glow)}
+.hero h1{margin:0 0 0 -2%;line-height:0}.hero h1 img{width:min(760px,92%)}
 .script{font-family:Yellowtail,cursive;font-size:48px;line-height:1;color:#fff;display:inline-block;transform:rotate(-6deg)}
 .hero p{margin:20px 0 0;max-width:580px;font-size:19px;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -68,7 +68,7 @@ footer small{font-size:14px;color:var(--muted)}
 <body>
 <div class="wrap">
 <header>
-<a href="#top" class="logo neon">KANABARA</a>
+<a href="#top" class="logo" aria-label="Kanabara — home"><img class="logo-img" src="kanabara-logo.jpg" alt="Kanabara" width="170" height="55" style="width:170px"></a>
 <nav aria-label="Main">
 <a href="#shows" data-i18n="navShows">Shows</a>
 <a href="#band" data-i18n="navBand">The band</a>
@@ -84,7 +84,7 @@ footer small{font-size:14px;color:var(--muted)}
 <div class="hero">
 <img src="kanabara-dclub-palco.jpg" alt="Kanabara on stage at D!Club Lausanne, facing the crowd" fetchpriority="high">
 <div class="copy">
-<h1 class="neon">KANABARA</h1>
+<h1><img class="logo-img" src="kanabara-logo.jpg" alt="Kanabara" width="1020" height="330" fetchpriority="high"></h1>
 <div class="row" style="align-items:center;gap:12px 28px;margin-top:8px">
 <span class="script">Live music</span>
 <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 4l4 4-12 12M30 18l-6 6" stroke="#3DE8E0" style="filter:drop-shadow(0 0 6px #3DE8E0)"/><path d="M24 24c-2-2-6-2-8 0-1 1-1 3-3 4s-6 1-8 4c-3 4 1 10 5 11 3 1 4-1 6-3s4-1 5-3c1-2-1-4 1-6 2-2 4-5 2-7z" stroke="#FF4FB0" style="filter:drop-shadow(0 0 6px #FF4FB0)"/><circle cx="15" cy="34" r="2.5" stroke="#FF4FB0"/></svg>
@@ -138,7 +138,7 @@ footer small{font-size:14px;color:var(--muted)}
 </main>
 
 <footer>
-<span class="neon" style="font-size:40px">KANABARA</span>
+<img class="logo-img" src="kanabara-logo.jpg" alt="Kanabara" width="1020" height="330" loading="lazy" style="width:200px">
 <small><span data-i18n="footer">Pop rock live band · Lausanne · Vaud</span> · <span data-i18n="credit">D!Club photos</span> @maoui.shots</small>
 <a href="https://www.instagram.com/kanabara.music/" target="_blank" rel="noopener" style="font-weight:600">@kanabara.music</a>
 </footer>
