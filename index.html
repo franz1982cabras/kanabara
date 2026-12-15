@@ -7,10 +7,11 @@
 <meta name="description" content="Kanabara, pop rock live band from the Lausanne area: three voices, sax, guitar, bass guitar, keys and drums. Live music for bars, clubs and events. / Groupe pop rock live de la région lausannoise.">
 <meta property="og:title" content="Kanabara — Pop Rock Live Band">
 <meta property="og:description" content="Live music for bars, clubs and events — based in Lausanne, playing across Switzerland and neighbouring countries.">
-<meta property="og:image" content="kanabara-dclub-palco.jpg">
+<meta property="og:image" content="https://kanabara.ch/kanabara-dclub-palco.jpg">
 <meta property="og:type" content="website">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#08070B">
-<link rel="icon" href="kanabara-icon.jpg"><link rel="apple-touch-icon" href="kanabara-icon.jpg">
+<link rel="icon" href="https://kanabara.ch/kanabara-icon.jpg"><link rel="apple-touch-icon" href="https://kanabara.ch/kanabara-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,6 +67,8 @@ h2.display{font-size:72px}
 .back .desc{font-size:16px;line-height:1.55;color:var(--soft)}
 .back .ig{font-size:14px;font-weight:600;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.card-in{transition:none}}
+.band-photos{border-top:1px solid var(--line);padding-top:clamp(30px,5vw,52px);margin-top:clamp(38px,6vw,70px);scroll-margin-top:20px}
+.band-photos h3{font-size:clamp(34px,5vw,52px)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .gallery button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;display:block}
 .gallery button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
@@ -89,16 +92,62 @@ dialog.lb img{max-width:100%;max-height:84vh;border-radius:12px;display:block;ma
 footer{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding-top:48px;padding-bottom:48px;border-top:1px solid #241F2C}
 footer small{font-size:14px;color:var(--muted)}
 @media (max-width:640px){.hero{min-height:520px}.hero .copy{padding:28px}.book{padding:36px 24px}h2.display{font-size:56px}.book h2{font-size:48px}.script{font-size:38px}}
+
+.hero-stage{position:absolute;inset:0;overflow:hidden;background:#08070b;pointer-events:none}
+.hero-stage img,.hero-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hero-stage video{opacity:0;transition:opacity .5s ease}
+.hero-stage.is-playing video{opacity:1}
+.hero-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08070b35 0%,#08070b00 34%,#08070b40 60%,#08070b80 100%)}
+.hero .copy{background:linear-gradient(0deg,#08070bf5 1%,#08070be8 33%,#08070b85 57%,transparent 77%);padding-top:66px}
+.hero h1 .hero-logo{display:block;height:auto;mix-blend-mode:normal;filter:drop-shadow(0 2px 14px #08070b55)}
+.hero .copy [data-i18n="hero"]{font-weight:600;font-size:clamp(18px,2.35vw,26px);color:var(--ink);margin-top:14px;text-shadow:0 2px 8px #000}
+.hero-clip-button{border:1.5px solid var(--cyan);color:var(--ink);background:#08070bd9;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:600 15px Inter,system-ui,sans-serif}
+.hero-clip-button:hover{background:#3de8e025;color:var(--ink)}
+.hero-motion{position:absolute;z-index:2;right:16px;top:16px;min-width:44px;min-height:44px;padding:0 12px;color:var(--ink);border:1px solid #fff8;border-radius:999px;background:#08070bd9;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.hero-motion[hidden]{display:none}.hero-motion:hover{background:#14111a}
+.video-intro{display:flex;gap:16px 30px;align-items:end;justify-content:space-between;margin:0 0 26px}
+.video-intro p{margin:0;max-width:510px;color:var(--soft)}
+.video-kicker{display:block;color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:.16em;margin-bottom:12px}
+.video-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.video-card{min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.clip-trigger{display:block;width:100%;height:100%;padding:0;color:inherit;text-align:left;background:none;border:0;cursor:pointer;font:inherit}
+.clip-media{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;background:#24182d}
+.clip-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08070b80,transparent 58%);pointer-events:none}
+.clip-media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .25s ease}
+.clip-trigger:hover img{transform:scale(1.045)}
+.clip-play{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:50px;height:50px;color:#fff;border:1px solid #fff9;background:#08070bbf;border-radius:100%}
+.clip-trigger:hover .clip-play{background:var(--pink);color:var(--bg);border-color:var(--pink)}
+.clip-duration{position:absolute;z-index:1;bottom:8px;right:8px;padding:2px 6px;font-size:12px;color:#fff;background:#08070bd9;border-radius:4px}
+.clip-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:133px;padding:15px 14px 16px}
+.clip-category{font-size:12px;text-transform:uppercase;letter-spacing:.075em;color:var(--cyan);font-weight:600}
+.clip-title{font-family:'Bebas Neue',Impact,sans-serif;font-size:32px;line-height:1;letter-spacing:.03em}
+.clip-desc{color:var(--muted);font-size:14px}
+.video-bottom{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.video-link{font-weight:600;text-underline-offset:4px}
+.clip-dialog{padding:0;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);width:min(900px,calc(100% - 24px));max-width:none;max-height:92vh}
+.clip-dialog::backdrop{background:#08070be8}
+.clip-dialog-panel{padding:16px}
+.clip-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 14px}
+.clip-dialog h3{font-size:clamp(26px,6vw,48px);line-height:1}
+.clip-dialog .video-kicker{margin:0 0 5px}
+.clip-close{min-width:44px;min-height:44px;font-size:28px;line-height:1;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.clip-dialog video{width:100%;max-height:70vh;background:#000;display:block;aspect-ratio:16/9;border-radius:10px}
+.clip-dialog .lead{padding:0 4px;margin:10px 0 4px}
+.hero-motion:focus-visible,.clip-close:focus-visible,.clip-trigger:focus-visible,.hero-clip-button:focus-visible{outline:3px solid var(--cyan);outline-offset:-4px}
+@media(max-width:900px){.video-deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.video-intro{flex-direction:column;align-items:flex-start}.hero .copy{padding-top:60px}.hero-stage img,.hero-stage video{object-position:53% 50%}.clip-copy{min-height:145px;padding:12px}.clip-title{font-size:27px}}
+@media(max-width:350px){.video-deck{grid-template-columns:1fr}.clip-copy{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-stage video,.clip-media img{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<a href="#top" class="logo" aria-label="Kanabara — home"><img class="logo-img" src="kanabara-logo.jpg" alt="Kanabara" width="170" height="55" style="width:170px"></a>
+<a href="#top" class="logo" aria-label="Kanabara — home"><img class="logo-img" src="https://kanabara.ch/kanabara-logo.jpg" alt="Kanabara" width="170" height="55" style="width:170px"></a>
 <nav aria-label="Main">
+<a href="#live-video" data-i18n="navVideo">Videos</a>
 <a href="#shows" data-i18n="navShows">Shows</a>
 <a href="#band" data-i18n="navBand">The band</a>
-<a href="#gallery" data-i18n="navGallery">Live</a>
 <a href="#booking" data-i18n="navBooking">Booking</a>
 <div class="lang" role="group" aria-label="Language">
 <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -109,20 +158,62 @@ footer small{font-size:14px;color:var(--muted)}
 
 <main id="top">
 <div class="hero">
-<img src="kanabara-dclub-palco.jpg" alt="Kanabara on stage at D!Club Lausanne, facing the crowd" fetchpriority="high">
+<div class="hero-stage" aria-hidden="true"><img src="https://kanabara.ch/kanabara-dclub-palco.jpg" alt="" fetchpriority="high" data-local-poster="assets/videos/hero.jpg"><video playsinline muted loop preload="none" data-src="assets/videos/hero.mp4"></video></div>
+<button type="button" class="hero-motion" hidden>Pause background</button>
 <div class="copy">
-<h1><img class="logo-img" src="kanabara-logo.jpg" alt="Kanabara" width="1020" height="330" fetchpriority="high"></h1>
+<h1><img class="hero-logo" src="assets/videos/kanabara-logo-transparent.png" alt="Kanabara" width="1020" height="330" fetchpriority="high"></h1>
 <div class="row" style="align-items:center;gap:12px 28px;margin-top:8px">
 <span class="script">Live music</span>
 </div>
-<p data-i18n="hero">Pop rock live band from the Lausanne area. Three voices, sax, guitar, bass guitar, keys and drums — made for bars, clubs and events.</p>
+<p data-i18n="hero">The songs you know by heart. The night you’ll remember.</p>
 <div class="row" style="margin-top:28px">
 <a href="#booking" class="btn btn-pink" data-i18n="ctaBook">Book the band</a>
-<a href="#band" class="btn btn-line" data-i18n="ctaBand">Meet the band</a>
+<button type="button" class="btn hero-clip-button" data-clip="song-2" data-name="Song 2" data-poster="assets/videos/song-2.jpg" data-poster-fallback="https://kanabara.ch/kanabara-dclub-palco.jpg"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg><span data-i18n="watchPromo">Watch a live clip</span></button>
 </div>
 </div>
 </div>
 
+
+<section id="live-video" aria-labelledby="video-heading">
+<div class="video-intro">
+<div><span class="video-kicker">D! CLUB · LAUSANNE</span><h2 class="display" id="video-heading" data-i18n="videoHeading">The live sound</h2></div>
+<p data-i18n="videoLead">Eight 15-second clips from the same night. Turn up the sound and see what Kanabara brings to a room.</p>
+</div>
+<div class="video-deck">
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="song-2" data-name="Song 2" data-poster="assets/videos/song-2.jpg" data-poster-fallback="https://kanabara.ch/kanabara-dclub-palco.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-dclub-palco.jpg" data-local-poster="assets/videos/song-2.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipCrowd">The room erupts</span><span class="clip-title">Song 2</span><span class="clip-desc" data-i18n="clipCrowdCopy">The moment the room goes from watching to jumping.</span></span></button></article>
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="chandelier" data-name="Chandelier" data-poster="assets/videos/chandelier.jpg" data-poster-fallback="https://kanabara.ch/kanabara-voce.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-voce.jpg" data-local-poster="assets/videos/chandelier.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipClara">Clara on vocals</span><span class="clip-title">Chandelier</span><span class="clip-desc" data-i18n="clipClaraCopy">A voice that fills the room.</span></span></button></article>
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="stand-by-me-sax" data-name="Stand by Me" data-poster="assets/videos/stand-by-me-sax.jpg" data-poster-fallback="https://kanabara.ch/kanabara-sax.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-sax.jpg" data-local-poster="assets/videos/stand-by-me-sax.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipSax">Saxophone solo</span><span class="clip-title">Stand by Me</span><span class="clip-desc" data-i18n="clipSaxCopy">The sax takes over from the vocals.</span></span></button></article>
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="summer-of-69" data-name="Summer of ’69" data-poster="assets/videos/summer-of-69.jpg" data-poster-fallback="https://kanabara.ch/kanabara-chitarra.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-chitarra.jpg" data-local-poster="assets/videos/summer-of-69.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipGuitar">Guitar solo</span><span class="clip-title">Summer of ’69</span><span class="clip-desc" data-i18n="clipGuitarCopy">A lead break to finish on a high.</span></span></button></article>
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="demons" data-name="Demons" data-poster="assets/videos/demons.jpg" data-poster-fallback="https://kanabara.ch/kanabara-dclub-palco.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-dclub-palco.jpg" data-local-poster="assets/videos/demons.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipDemons">Voices in harmony</span><span class="clip-title">Demons</span><span class="clip-desc" data-i18n="clipDemonsCopy">A quieter side of Kanabara.</span></span></button></article>
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="knockin-on-heavens-door" data-name="Knockin’ on Heaven’s Door" data-poster="assets/videos/knockin-on-heavens-door.jpg" data-poster-fallback="https://kanabara.ch/kanabara-chitarra.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-chitarra.jpg" data-local-poster="assets/videos/knockin-on-heavens-door.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipKnockin">Guitar spotlight</span><span class="clip-title">Knockin’ on Heaven’s Door</span><span class="clip-desc" data-i18n="clipKnockinCopy">The guitar takes the lead.</span></span></button></article>
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="have-you-ever-seen-the-rain" data-name="Have You Ever Seen the Rain" data-poster="assets/videos/have-you-ever-seen-the-rain.jpg" data-poster-fallback="https://kanabara.ch/kanabara-dclub-palco.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-dclub-palco.jpg" data-local-poster="assets/videos/have-you-ever-seen-the-rain.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipRain">Pop-rock classic</span><span class="clip-title">Have You Ever Seen the Rain</span><span class="clip-desc" data-i18n="clipRainCopy">A chorus made for singing together.</span></span></button></article>
+<article class="video-card"><button type="button" class="clip-trigger" data-clip="whats-up" data-name="What’s Up?" data-poster="assets/videos/whats-up.jpg" data-poster-fallback="https://kanabara.ch/kanabara-voce.jpg">
+<span class="clip-media"><img src="https://kanabara.ch/kanabara-voce.jpg" data-local-poster="assets/videos/whats-up.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span class="clip-play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span><span class="clip-duration">0:15</span></span>
+<span class="clip-copy"><span class="clip-category" data-i18n="clipWhats">Singalong</span><span class="clip-title">What’s Up?</span><span class="clip-desc" data-i18n="clipWhatsCopy">The kind of chorus the whole room knows.</span></span></button></article>
+</div>
+<div class="video-bottom"><a href="#booking" class="btn btn-pink" data-i18n="ctaBook">Book the band</a><a href="#gallery" class="video-link" data-i18n="videoPhotos">See band photos <span aria-hidden="true">→</span></a></div>
+</section>
+<dialog id="clip-dialog" class="clip-dialog" aria-labelledby="clip-heading">
+<div class="clip-dialog-panel">
+<div class="clip-dialog-head"><div><span class="video-kicker">D! CLUB · LAUSANNE</span><h3 class="display" id="clip-heading"></h3></div><button type="button" id="clip-close" class="clip-close" aria-label="Close" data-i18n-label="close"><span aria-hidden="true">×</span></button></div>
+<video id="clip-player" controls playsinline preload="none"></video>
+<p id="clip-state" class="lead" role="status" hidden></p>
+</div>
+</dialog>
 
 <section id="shows">
 <h2 class="display" data-i18n="showsTitle">Next shows</h2>
@@ -134,60 +225,60 @@ footer small{font-size:14px;color:var(--muted)}
 <div class="stages">
 <h3 data-i18n="played">Recently on stage</h3>
 <ul class="gigs">
-<li><img src="kanabara-dclub-palco.jpg" alt="Kanabara on stage at D!Club Lausanne" loading="lazy"><div><span class="when" data-i18n="whenDclub">December 2026</span><b>D!Club</b><span>Lausanne</span></div></li>
-<li><img src="kanabara-merci-esterno.jpg" alt="Kanabara playing outdoors in Jorat-Mézières" loading="lazy"><div><span class="when" data-i18n="whenJorat">September 2026</span><b>Jorat-Mézières</b><span data-i18n="outdoor">Open-air show · Vaud</span></div></li>
+<li><img src="https://kanabara.ch/kanabara-dclub-palco.jpg" alt="Kanabara on stage at D!Club Lausanne" loading="lazy"><div><span class="when" data-i18n="whenDclub">December 2026</span><b>D!Club</b><span>Lausanne</span></div></li>
+<li><img src="https://kanabara.ch/kanabara-merci-esterno.jpg" alt="Kanabara playing outdoors in Jorat-Mézières" loading="lazy"><div><span class="when" data-i18n="whenJorat">September 2026</span><b>Jorat-Mézières</b><span data-i18n="outdoor">Open-air show · Vaud</span></div></li>
 </ul>
 </div>
 </section>
 
-<section id="band">
+<section id="band" aria-labelledby="band-title">
 <div class="band-head">
-<h2 class="display" data-i18n="bandTitle">The band</h2>
+<h2 class="display" id="band-title" data-i18n="bandTitle">The band</h2>
 <p data-i18n="bandText">Three voices, a sax and a full rhythm section: we play the pop rock songs everyone knows by heart, live, with the energy of a real band.</p>
 </div>
 <div class="grid">
 <button type="button" class="card" aria-pressed="false"><span class="card-in">
-<span class="face front"><img src="kanabara-voce.jpg" alt="Clara, singer of Kanabara, at the microphone" loading="lazy"><span class="tag"><span class="role" data-i18n="roleVoice"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face front"><img src="https://kanabara.ch/kanabara-voce.jpg" alt="Clara, singer of Kanabara, at the microphone" loading="lazy"><span class="tag"><span class="role" data-i18n="roleVoice"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
 <span class="face back"><span class="name">Clara</span><span class="role" data-i18n="roleVoice"></span><span class="desc" data-i18n="dVoice"></span><span class="ig">@callmeclaraaa22</span></span>
 </span></button>
 <button type="button" class="card" aria-pressed="false"><span class="card-in">
-<span class="face front"><img src="kanabara-chitarra.jpg" alt="Fra, Kanabara guitarist, jumping on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleGuitar"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face front"><img src="https://kanabara.ch/kanabara-chitarra.jpg" alt="Fra, Kanabara guitarist, jumping on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleGuitar"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
 <span class="face back"><span class="name">Fra</span><span class="role" data-i18n="roleGuitar"></span><span class="desc" data-i18n="dGuitar"></span><span class="ig">@franz_wind</span></span>
 </span></button>
 <button type="button" class="card" aria-pressed="false"><span class="card-in">
-<span class="face front"><img src="kanabara-basso.jpg" alt="Luca, Kanabara bass player, singing on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleBass"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face front"><img src="https://kanabara.ch/kanabara-basso.jpg" alt="Luca, Kanabara bass player, singing on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleBass"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
 <span class="face back"><span class="name">Luca</span><span class="role" data-i18n="roleBass"></span><span class="desc" data-i18n="dBass"></span><span class="ig">@luca.tass</span></span>
 </span></button>
 <button type="button" class="card" aria-pressed="false"><span class="card-in">
-<span class="face front"><img src="kanabara-sax.jpg" alt="Matt, Kanabara saxophonist, playing on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleSax"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face front"><img src="https://kanabara.ch/kanabara-sax.jpg" alt="Matt, Kanabara saxophonist, playing on stage" loading="lazy"><span class="tag"><span class="role" data-i18n="roleSax"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
 <span class="face back"><span class="name">Matt</span><span class="role" data-i18n="roleSax"></span><span class="desc" data-i18n="dSax"></span><span class="ig">@saxman1412</span></span>
 </span></button>
 <button type="button" class="card" aria-pressed="false"><span class="card-in">
-<span class="face front"><img src="kanabara-piano.jpg" alt="Jean-Marc, Kanabara keyboard player" loading="lazy"><span class="tag"><span class="role" data-i18n="roleKeys"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face front"><img src="https://kanabara.ch/kanabara-piano.jpg" alt="Jean-Marc, Kanabara keyboard player" loading="lazy"><span class="tag"><span class="role" data-i18n="roleKeys"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
 <span class="face back"><span class="name">Jean-Marc</span><span class="role" data-i18n="roleKeys"></span><span class="desc" data-i18n="dKeys"></span><span class="ig">@jmcourvoisier</span></span>
 </span></button>
 <button type="button" class="card" aria-pressed="false"><span class="card-in">
-<span class="face front"><img src="kanabara-batteria.jpg" alt="Salvo, Kanabara drummer, behind the kit" loading="lazy"><span class="tag"><span class="role" data-i18n="roleDrums"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
+<span class="face front"><img src="https://kanabara.ch/kanabara-batteria.jpg" alt="Salvo, Kanabara drummer, behind the kit" loading="lazy"><span class="tag"><span class="role" data-i18n="roleDrums"></span><span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span data-i18n="flip"></span></span></span></span>
 <span class="face back"><span class="name">Salvo</span><span class="role" data-i18n="roleDrums"></span><span class="desc" data-i18n="dDrums"></span><span class="ig">@salvatore_la_cagnina</span></span>
 </span></button>
 </div>
-</section>
 
-<section id="gallery">
-<h2 class="display" data-i18n="galleryTitle">Live</h2>
+<div class="band-photos" id="gallery" role="region" aria-labelledby="gallery-title">
+<h3 class="display" id="gallery-title" data-i18n="galleryTitle">Band photos</h3>
 <p class="lead" data-i18n="gallerySub">Clubs, bars and open-air stages — in Vaud, across Switzerland and beyond.</p>
 <div class="gallery">
-<button type="button" class="wide" data-i="0"><img src="kanabara-live-1.jpg" alt="Singer smiling at the microphone on stage" loading="lazy"></button>
-<button type="button" data-i="1"><img src="kanabara-live-2.jpg" alt="Guitarist playing a mint electric guitar on stage" loading="lazy"></button>
-<button type="button" data-i="2"><img src="kanabara-live-3.jpg" alt="The whole band on an open-air stage" loading="lazy"></button>
-<button type="button" data-i="3"><img src="kanabara-live-4.jpg" alt="Bass guitarist on stage under pink lights" loading="lazy"></button>
-<button type="button" data-i="4"><img src="kanabara-live-5.jpg" alt="Keyboard player on stage" loading="lazy"></button>
-<button type="button" class="wide" data-i="5"><img src="kanabara-live-6.jpg" alt="Drummer behind the kit on stage" loading="lazy"></button>
+<button type="button" class="wide" data-i="0"><img src="https://kanabara.ch/kanabara-live-1.jpg" alt="Singer smiling at the microphone on stage" loading="lazy"></button>
+<button type="button" data-i="1"><img src="https://kanabara.ch/kanabara-live-2.jpg" alt="Guitarist playing a mint electric guitar on stage" loading="lazy"></button>
+<button type="button" data-i="2"><img src="https://kanabara.ch/kanabara-live-3.jpg" alt="The whole band on an open-air stage" loading="lazy"></button>
+<button type="button" data-i="3"><img src="https://kanabara.ch/kanabara-live-4.jpg" alt="Bass guitarist on stage under pink lights" loading="lazy"></button>
+<button type="button" data-i="4"><img src="https://kanabara.ch/kanabara-live-5.jpg" alt="Keyboard player on stage" loading="lazy"></button>
+<button type="button" class="wide" data-i="5"><img src="https://kanabara.ch/kanabara-live-6.jpg" alt="Drummer behind the kit on stage" loading="lazy"></button>
 </div>
 <dialog class="lb" aria-label="Photo">
 <img src="" alt="">
 <div class="lb-bar"><button type="button" data-go="-1" aria-label="Previous photo">‹</button><button type="button" data-go="close" data-i18n="close">Close</button><button type="button" data-go="1" aria-label="Next photo">›</button></div>
 </dialog>
+</div>
 </section>
 
 <section id="booking">
@@ -198,7 +289,7 @@ footer small{font-size:14px;color:var(--muted)}
 <p data-i18n="bookText">Tell us the date, the place and the kind of night you have in mind. We’ll get back to you with a proposal.</p>
 </div>
 <div class="side">
-<img src="kanabara-merci-esterno.jpg" alt="Kanabara playing an outdoor show under magenta lights" loading="lazy">
+<img src="https://kanabara.ch/kanabara-merci-esterno.jpg" alt="Kanabara playing an outdoor show under magenta lights" loading="lazy">
 <a href="https://www.instagram.com/kanabara.music/" class="btn btn-pink" target="_blank" rel="noopener" data-i18n="bookDm">Message us on Instagram</a>
 <a href="mailto:kanabara.music@gmail.com" class="btn btn-line" data-i18n="bookMail">Email us</a>
 <p class="mail"><span data-i18n="orWrite">or write to</span> <a href="mailto:kanabara.music@gmail.com">kanabara.music@gmail.com</a></p>
@@ -208,7 +299,7 @@ footer small{font-size:14px;color:var(--muted)}
 </main>
 
 <footer>
-<img class="logo-img" src="kanabara-logo.jpg" alt="Kanabara" width="1020" height="330" loading="lazy" style="width:200px">
+<img class="logo-img" src="https://kanabara.ch/kanabara-logo.jpg" alt="Kanabara" width="1020" height="330" loading="lazy" style="width:200px">
 <small><span data-i18n="footer">Pop rock live band · Lausanne · Switzerland & beyond</span> · <a href="mailto:kanabara.music@gmail.com">kanabara.music@gmail.com</a></small>
 <a href="https://www.instagram.com/kanabara.music/" target="_blank" rel="noopener" style="font-weight:600">@kanabara.music</a>
 </footer>
@@ -217,8 +308,33 @@ footer small{font-size:14px;color:var(--muted)}
 <script>
 const T = {
 en: {
-navShows:'Shows', navGallery:'Gallery', galleryTitle:'Live gallery', gallerySub:'Clubs, bars and open-air stages — in Vaud, across Switzerland and beyond.', close:'Close', navBand:'The band', navBooking:'Booking',
-hero:'Pop rock live band from the Lausanne area. Three voices, sax, guitar, bass guitar, keys and drums — made for bars, clubs and events.',
+clipDemons:"Voices in harmony",
+clipDemonsCopy:"A quieter side of Kanabara.",
+clipKnockin:"Guitar spotlight",
+clipKnockinCopy:"The guitar takes the lead.",
+clipRain:"Pop-rock classic",
+clipRainCopy:"A chorus made for singing together.",
+clipWhats:"Singalong",
+clipWhatsCopy:"The kind of chorus the whole room knows.",
+navVideo:"Videos",
+videoHeading:"The live sound",
+videoLead:"Eight 15-second clips from the same night. Turn up the sound and see what Kanabara brings to a room.",
+videoPhotos:"See band photos →",
+watchPromo:"Watch a live clip",
+promoTitle:"Kanabara live at D! Club",
+motionPause:"Pause background",
+motionPlay:"Play background",
+clipCrowd:"The room erupts",
+clipCrowdCopy:"From the opening riff to a room on its feet.",
+clipClara:"Clara on vocals",
+clipClaraCopy:"A voice that fills the room.",
+clipSax:"Saxophone solo",
+clipSaxCopy:"The sax takes over from the vocals.",
+clipGuitar:"Guitar solo",
+clipGuitarCopy:"A live guitar break that lets the band open up.",
+mediaMissing:"This video is not available in this preview.",
+navShows:'Shows', galleryTitle:'Band photos', gallerySub:'Clubs, bars and open-air stages — in Vaud, across Switzerland and beyond.', close:'Close', navBand:'The band', navBooking:'Booking',
+hero:'The songs you know by heart. The night you’ll remember.',
 ctaBook:'Book the band', ctaBand:'Meet the band',
 showsTitle:'Next shows', showsSub:'Based in Lausanne — playing across Switzerland, France, Italy and beyond.',
 showsText:'New dates are announced on Instagram first. Follow us so you don’t miss the next night out.',
@@ -236,8 +352,33 @@ bookText:'Tell us the date, the place and the kind of night you have in mind. We
 bookDm:'Message us on Instagram', footer:'Pop rock live band · Lausanne · Switzerland & beyond', bookMail:'Email us', orWrite:'or write to'
 },
 fr: {
-navShows:'Concerts', navGallery:'Galerie', galleryTitle:'Galerie live', gallerySub:'Clubs, bars et scènes en plein air — dans le canton de Vaud, en Suisse et au-delà.', close:'Fermer', navBand:'Le groupe', navBooking:'Réservations',
-hero:'Groupe pop rock live de la région lausannoise. Trois voix, sax, guitare, guitare basse, piano et batterie — pour les bars, les clubs et vos événements.',
+clipDemons:"Voix en harmonie",
+clipDemonsCopy:"Le côté plus intime de Kanabara.",
+clipKnockin:"Guitare à l’honneur",
+clipKnockinCopy:"La guitare passe au premier plan.",
+clipRain:"Classique pop rock",
+clipRainCopy:"Un refrain à chanter ensemble.",
+clipWhats:"Refrain fédérateur",
+clipWhatsCopy:"Le genre de refrain que toute la salle connaît.",
+navVideo:"Vidéos",
+videoHeading:"Le son du live",
+videoLead:"Huit extraits de 15 secondes, une seule soirée. Montez le son et découvrez Kanabara en concert.",
+videoPhotos:"Voir les photos du groupe →",
+watchPromo:"Voir un extrait live",
+promoTitle:"Kanabara en concert au D! Club",
+motionPause:"Mettre l’arrière-plan en pause",
+motionPlay:"Animer l’arrière-plan",
+clipCrowd:"La salle s’embrase",
+clipCrowdCopy:"Du premier riff à la salle debout.",
+clipClara:"Clara au chant",
+clipClaraCopy:"Une voix qui fait vibrer la salle.",
+clipSax:"Solo de saxophone",
+clipSaxCopy:"Le sax prend le relais du chant.",
+clipGuitar:"Solo de guitare",
+clipGuitarCopy:"La guitare prend le devant de la scène.",
+mediaMissing:"Cette vidéo n’est pas encore disponible dans l’aperçu.",
+navShows:'Concerts', galleryTitle:'Photos du groupe', gallerySub:'Clubs, bars et scènes en plein air — dans le canton de Vaud, en Suisse et au-delà.', close:'Fermer', navBand:'Le groupe', navBooking:'Réservations',
+hero:'Les refrains qu’on connaît par cœur. Une soirée qu’on n’oublie pas.',
 ctaBook:'Réserver le groupe', ctaBand:'Découvrir le groupe',
 showsTitle:'Prochains concerts', showsSub:'Basés à Lausanne — en concert dans toute la Suisse, en France, en Italie et au-delà.',
 showsText:'Les nouvelles dates sont annoncées d’abord sur Instagram. Suivez-nous pour ne pas rater la prochaine soirée.',
@@ -280,6 +421,60 @@ shots.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModa
 lb.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'close') lb.close(); else show(cur + Number(g)); }));
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+}
+
+{
+  document.querySelectorAll('[data-local-poster]').forEach(image=>{
+    const local = new Image();
+    local.onload = ()=>{ image.src=local.src; };
+    local.src = image.dataset.localPoster;
+  });
+  const root = document.querySelector('.hero-stage');
+  const hero = root.querySelector('video');
+  const toggle = document.querySelector('.hero-motion');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = !!navigator.connection?.saveData;
+  const dialog = document.querySelector('#clip-dialog');
+  const player = document.querySelector('#clip-player');
+  const status = document.querySelector('#clip-state');
+  const close = document.querySelector('#clip-close');
+  const label = document.querySelector('#clip-heading');
+  const wording = key => (T[document.documentElement.lang] || T.en)[key];
+  let interrupted = false, active = false, near = true;
+  function refreshLang() {
+    toggle.textContent = wording(hero.paused ? 'motionPlay' : 'motionPause');
+    close.setAttribute('aria-label',wording('close'));
+    if (!status.hidden) status.textContent = wording('mediaMissing');
+  }
+  function playBackdrop() {
+    if (!hero.hasAttribute('src')) hero.setAttribute('src',hero.dataset.src);
+    hero.muted = true;
+    hero.play().catch(()=>{ if (hero.error) toggle.hidden = true; });
+  }
+  function maybePlay() { if (!interrupted && !motion.matches && near && !saveData && !document.hidden && !dialog.open) playBackdrop(); }
+  hero.addEventListener('playing',()=>{root.classList.add('is-playing');toggle.hidden = false;refreshLang();});
+  hero.addEventListener('pause',refreshLang);
+  hero.addEventListener('error',()=>{root.classList.remove('is-playing');toggle.hidden = true;});
+  toggle.addEventListener('click',()=>{interrupted = !hero.paused; if(interrupted) hero.pause(); else playBackdrop(); refreshLang();});
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{near=entry.isIntersecting;if(!near)hero.pause();else maybePlay();},{threshold:.05}).observe(root);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) hero.pause(); else maybePlay();});
+  motion.addEventListener('change',()=>{if(motion.matches) {hero.pause();root.classList.remove('is-playing');toggle.hidden=true;}else maybePlay();});
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',refreshLang));
+  const start = ()=>{if('requestIdleCallback' in window) requestIdleCallback(maybePlay,{timeout:1400});else setTimeout(maybePlay,220);};
+  start();
+  document.querySelectorAll('[data-clip]').forEach(button=>button.addEventListener('click',()=>{
+    active=button.dataset.clip;hero.pause();status.hidden=true;
+    label.textContent=button.dataset.name||wording('promoTitle');
+    player.poster=button.querySelector('img')?.src || button.dataset.posterFallback;
+    player.src='assets/videos/'+active+'.mp4';
+    dialog.showModal();
+    close.focus();
+    player.play().catch(()=>{});
+  }));
+  player.addEventListener('error',()=>{if(!dialog.open || !player.getAttribute('src')) return;status.textContent=wording('mediaMissing');status.hidden=false;});
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.load();active=false;maybePlay();});
 }
 </script>
 </body>
