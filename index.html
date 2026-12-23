@@ -48,6 +48,13 @@ h2.display{font-size:72px}
 .lead{color:var(--muted);font-size:16px;margin:8px 0 28px}
 .shows{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid #241F2C;border-radius:20px;padding:32px}
 .shows p{margin:0;font-size:18px;color:var(--soft);max-width:620px}
+.next-gig{display:flex;flex-wrap:wrap;align-items:center;gap:22px 30px;margin:0 0 18px;padding:26px 30px;background:radial-gradient(ellipse at 8% 0%,#4A1A5E,var(--card) 70%);border:1px solid var(--pink);border-radius:20px}
+.next-gig .gig-date{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,48px);line-height:1;color:var(--pink);text-shadow:0 0 16px var(--glow)}
+.next-gig .gig-details{flex:1 1 220px;min-width:0}
+.next-gig .gig-details h3{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;margin:0 0 5px;color:var(--ink)}
+.next-gig .gig-details p{margin:4px 0;color:var(--soft);font-size:16px}
+.next-gig .gig-price{padding:10px 15px;border:1px solid var(--cyan);border-radius:999px;color:var(--cyan);font-weight:600;white-space:nowrap}
+@media(max-width:640px){.next-gig{padding:20px;gap:16px}.next-gig .gig-details{flex-basis:100%}}
 .stages{margin-top:36px}.stages h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:32px;letter-spacing:1px;margin:0 0 14px}.gigs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.gigs li{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid #241F2C;border-radius:16px;padding:12px}.gigs img{width:96px;height:72px;object-fit:cover;border-radius:10px;flex:none}.gigs b{display:block;font-size:17px;font-weight:600}.gigs span{font-size:14px;color:var(--muted)}.gigs .when{color:var(--cyan);font-weight:600}
 .band-head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
 .band-head p{margin:0;max-width:540px;font-size:17px;color:var(--soft)}
@@ -218,8 +225,17 @@ footer small{font-size:14px;color:var(--muted)}
 <section id="shows">
 <h2 class="display" data-i18n="showsTitle">Next shows</h2>
 <p class="lead" data-i18n="showsSub">Based in Lausanne — playing across Switzerland, France, Italy and beyond.</p>
+<article class="next-gig" aria-labelledby="gig-bclub-title">
+<time class="gig-date" datetime="2027-01-23" data-i18n="gigBclubDate">Saturday, 23 January 2027</time>
+<div class="gig-details">
+<h3 id="gig-bclub-title">B Club · Genève</h3>
+<p data-i18n="gigBclubTime">19:00–22:00 · Pop-rock live</p>
+<p>Rue de la Servette 6, 1201 Genève</p>
+</div>
+<span class="gig-price" data-i18n="gigBclubPrice">Admission: CHF 10</span>
+</article>
 <div class="shows">
-<p data-i18n="showsText">New dates are announced on Instagram first. Follow us so you don’t miss the next night out.</p>
+<p data-i18n="showsText">Follow us on Instagram for more dates and concert updates.</p>
 <a href="https://www.instagram.com/kanabara.music/" class="btn btn-pink" target="_blank" rel="noopener" data-i18n="follow">Follow @kanabara.music</a>
 </div>
 <div class="stages">
@@ -337,7 +353,8 @@ navShows:'Shows', galleryTitle:'Band photos', gallerySub:'Clubs, bars and open-a
 hero:'The songs you know by heart. The night you’ll remember.',
 ctaBook:'Book the band', ctaBand:'Meet the band',
 showsTitle:'Next shows', showsSub:'Based in Lausanne — playing across Switzerland, France, Italy and beyond.',
-showsText:'New dates are announced on Instagram first. Follow us so you don’t miss the next night out.',
+showsText:'Follow us on Instagram for more dates and concert updates.',
+gigBclubDate:'Saturday, 23 January 2027',gigBclubTime:'19:00–22:00 · Pop-rock live',gigBclubPrice:'Admission: CHF 10',
 follow:'Follow @kanabara.music', played:'Recently on stage', whenDclub:'December 2026', whenJorat:'September 2026', outdoor:'Open-air show · Vaud',
 bandTitle:'The band', bandText:'Three voices, a sax and a full rhythm section: we play the pop rock songs everyone knows by heart, live, with the energy of a real band.',
 roleVoice:'Vocals', roleGuitar:'Guitar', roleBass:'Bass guitar', roleSax:'Sax', roleKeys:'Keys', roleDrums:'Drums', flip:'Flip',
@@ -381,7 +398,8 @@ navShows:'Concerts', galleryTitle:'Photos du groupe', gallerySub:'Clubs, bars et
 hero:'Les refrains qu’on connaît par cœur. Une soirée qu’on n’oublie pas.',
 ctaBook:'Réserver le groupe', ctaBand:'Découvrir le groupe',
 showsTitle:'Prochains concerts', showsSub:'Basés à Lausanne — en concert dans toute la Suisse, en France, en Italie et au-delà.',
-showsText:'Les nouvelles dates sont annoncées d’abord sur Instagram. Suivez-nous pour ne pas rater la prochaine soirée.',
+showsText:'Suivez-nous sur Instagram pour connaître les prochaines dates et les actualités des concerts.',
+gigBclubDate:'Samedi 23 janvier 2027',gigBclubTime:'19h–22h · Pop-rock live',gigBclubPrice:'Entrée : CHF 10',
 follow:'Suivre @kanabara.music', played:'Récemment sur scène', whenDclub:'Décembre 2026', whenJorat:'Septembre 2026', outdoor:'Concert en plein air · Vaud',
 bandTitle:'Le groupe', bandText:'Trois voix, un sax et toute une section rythmique : on joue en live les tubes pop rock que tout le monde connaît par cœur, avec l’énergie d’un vrai groupe.',
 roleVoice:'Voix', roleGuitar:'Guitare', roleBass:'Guitare basse', roleSax:'Sax', roleKeys:'Piano', roleDrums:'Batterie', flip:'Retourner',
